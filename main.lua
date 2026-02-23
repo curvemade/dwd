@@ -1,10 +1,8 @@
-if not LPH_OBFUSCATED then
-	getfenv().LPH_NO_VIRTUALIZE = function(...) return ... end
-	getfenv().LPH_NO_UPVALUES = function(...) return ... end
-	getfenv().LPH_JIT_MAX = function(...) return ... end
-	getfenv().LPH_ENCSTR = function(...) return ... end
-	getfenv().LPH_JIT = function(...) return ... end
-end
+local LPH_NO_VIRTUALIZE = function(...) return ... end
+local LPH_NO_UPVALUES = function(...) return ... end
+local LPH_JIT_MAX = function(...) return ... end
+local LPH_ENCSTR = function(...) return ... end
+local LPH_JIT = function(...) return ... end
 
 if getgenv().unload_juju then
 	getgenv().unload_juju()
@@ -18,7 +16,7 @@ end
 local is_solara = hookmetamethod == nil or getgenv().Xeno
 
 if not is_solara then
-	loadstring(LPH_ENCSTR([[
+	loadstring([[
 		for _, func in getconnections(game:GetService("ScriptContext").Error) do
 			if func.Function then
 				hookfunction(func.Function, function() end)
